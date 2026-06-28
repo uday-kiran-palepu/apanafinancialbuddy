@@ -131,7 +131,6 @@
 //   );
 // }
 
-
 import { useState } from 'react';
 import { Leaf, Menu, X } from 'lucide-react';
 
@@ -163,7 +162,6 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
         <nav className="hidden md:flex items-center gap-8">
           <button onClick={() => handleClick('home')} className={`text-sm font-medium transition-colors ${currentPage === 'home' ? 'text-emerald-600' : 'text-slate-600 hover:text-slate-900'}`}>Home</button>
-          {/* <button onClick={() => handleClick('about')} className={`text-sm font-medium transition-colors ${currentPage === 'about' ? 'text-emerald-600' : 'text-slate-600 hover:text-slate-900'}`}>About Me</button> */}
           <button onClick={() => handleClick('services')} className={`text-sm font-medium transition-colors ${currentPage === 'services' ? 'text-emerald-600' : 'text-slate-600 hover:text-slate-900'}`}>Services</button>
           <button onClick={() => handleClick('contact')} className={`text-sm font-medium transition-colors ${currentPage === 'contact' ? 'text-emerald-600' : 'text-slate-600 hover:text-slate-900'}`}>Contact</button>
         </nav>
@@ -181,7 +179,6 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
         <div className="md:hidden bg-white border-t py-6 px-6 shadow-xl">
           <div className="flex flex-col gap-6 text-lg font-medium">
             <button onClick={() => handleClick('home')} className="text-left">Home</button>
-            {/* <button onClick={() => handleClick('/about')} className="text-left">About Me</button> */}
             <button onClick={() => handleClick('services')} className="text-left">Services</button>
             <button onClick={() => handleClick('contact')} className="text-left">Contact</button>
             <button onClick={() => handleClick('contact')} className="mt-4 w-full bg-emerald-600 text-white py-3.5 rounded-2xl font-semibold">

@@ -1675,7 +1675,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
 
       <main className="pt-16">
         {/* HERO SECTION */}
-        <section id="home" className="relative bg-gradient-to-br from-slate-50 via-white to-emerald-50 min-h-[90vh] flex items-center overflow-hidden">
+        <section id="home" className="relative bg-gradient-to-br from-slate-50 via-white to-emerald-50 min-h-[90vh] flex items-center overflow-hidden pt-4">
           <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow text-sm font-medium">
@@ -1692,19 +1692,19 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
             </motion.div>
 
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex justify-center">
-              <div className="relative w-full max-w-[82%]">
+              <div className="relative w-full max-w-[82%] mb-5">
                 <motion.div animate={{ y: [0, -18, 0] }} transition={{ duration: 4.8, repeat: Infinity }} className="rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-100">
                   <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Gayatri Rajput" className="w-full h-[340px] object-cover" />
                 </motion.div>
 
-                <motion.div animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }} transition={{ duration: 5, repeat: Infinity }} className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-5 w-52 text-center z-10">
+                <motion.div animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }} transition={{ duration: 5, repeat: Infinity }} className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-5 w-52 text-center z-10 md:w-52">
                   <p className="text-sm font-medium">“Finally, clarity on where my money is going”</p>
                   <div className="flex justify-center mt-3 text-amber-400">
                     {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
                   </div>
                 </motion.div>
 
-                <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 4.5, repeat: Infinity }} className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 w-44 border border-slate-100 z-10">
+                <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 4.5, repeat: Infinity }} className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 w-44 border border-slate-100 z-10 md:w-44 mb-5">
                   <p className="text-xs text-slate-500 mb-2">Portfolio Growth</p>
                   <div className="h-16 bg-emerald-50 rounded-xl flex items-end justify-around p-2">
                     {[45, 68, 52, 88, 95].map((h, i) => (
@@ -1741,7 +1741,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
                 {globalSectionCtas}
               </div>
               <div className="flex justify-center">
-                <motion.div whileHover={{ scale: 1.02 }} className="relative max-w-[60%]">
+                <motion.div whileHover={{ scale: 1.02 }} className="relative max-w-[80%] md:max-w-[60%]">
                   <img src="https://images.pexels.com/photos/7681091/pexels-photo-7681091.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gayatri Rajput" className="rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]" />
                 </motion.div>
               </div>
@@ -1873,6 +1873,8 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
           </div>
         </section>
       </main>
+
+      <Footer onNavigate={onNavigate} />
 
       {/* Floating Story Cards */}
       <AnimatePresence>
