@@ -250,24 +250,26 @@
 //   );
 // }
 
-
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import {
   Phone, MessageCircle, MapPin, Clock, CheckCircle2,
-  Leaf, User, Target, ChevronDown, Calendar, Send
+  Leaf, User, Target, ChevronDown, Calendar, Send, X, Shield
 } from 'lucide-react';
 
 interface ContactPageProps {
-  onNavigate?: (page: string) => void;
+  onNavigate: (page: string) => void;
 }
 
-const whatsappUrl = 'https://wa.me/919999999999?text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation.';
+const whatsappUrl = 'https://wa.me/919296566623?text=Hi%2C%20I%27d%20like%20to%20book%20a%20consultation.';
 
 const faqs = [
   { q: 'How long is the initial consultation?', a: 'The first consultation is typically 30–45 minutes via phone, video call, or in-person. There is no fee and no obligation.' },
   { q: 'What documents should I prepare?', a: 'Keep your income details, existing investments, and insurance policies ready if possible. But we can start even without them.' },
-  { q: 'Do you serve clients outside Hyderabad?', a: 'Yes. Most consultations happen over phone or video call, so we serve clients across India.' },
+  { q: 'Do you serve clients outside Nashik?', a: 'Yes. Most consultations happen over phone or video call, so we serve clients across Maharashtra and India.' },
   { q: 'How fast will you respond?', a: 'Usually within a few hours. WhatsApp is the fastest way to reach me.' },
 ];
 
@@ -280,6 +282,13 @@ const servicesList = [
   'Portfolio Review & Rebalancing',
   'Tax Efficient Investing',
   'Overall Wealth Management'
+];
+
+const floatingStories = [
+  { emoji: "💡", text: "Rahul started investing ₹2,000/month at age 25. Today he is on track to build significant long-term wealth.", btn: "Learn More" },
+  { emoji: "🏥", text: "One medical emergency can impact years of savings. Health insurance protects your family's finances.", btn: "Get Protected" },
+  { emoji: "👨‍👩‍👧", text: "A term insurance policy can secure your family's future even when you're not around.", btn: "Know More" },
+  { emoji: "📈", text: "Small SIP investments today can create financial freedom tomorrow.", btn: "Start Investing" },
 ];
 
 function FAQItem({ q, a }: { q: string; a: string }) {
@@ -298,8 +307,12 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   );
 }
 
-export default function ContactPage({ onNavigate }: ContactPageProps) {
+export default function ServicesPage({ onNavigate }: { onNavigate: (page: string) => void }) {
   const [submitted, setSubmitted] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
+  const [currentStory, setCurrentStory] = useState(0);
+  const [showFloatingCard, setShowFloatingCard] = useState(true);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -324,46 +337,47 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
     }, 1500);
   };
 
-  const handleNav = (page: string) => {
-    if (onNavigate) {
-      onNavigate(page);
-    } else {
-      // Strong fallback
-      if (page === 'home') {
-        window.location.href = '/';
-      } else {
-        window.location.href = `/${page}`;
-      }
-    }
+  const goToContactForm = () => {
+    const formEl = document.getElementById('contact-form');
+    if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  // Exit Intent Popup
+  useEffect(() => {
+    if (localStorage.getItem('hasSeenExitPopup')) return;
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY < 10) {
+        setShowPopup(true);
+        localStorage.setItem('hasSeenExitPopup', 'true');
+      }
+    };
+    const handleScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.75) {
+        setTimeout(() => {
+          setShowPopup(true);
+          localStorage.setItem('hasSeenExitPopup', 'true');
+        }, 20000);
+      }
+    };
+    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  // Floating Stories Rotation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentStory(prev => (prev + 1) % floatingStories.length);
+    }, 20000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="bg-slate-50 text-slate-900 min-h-screen">
-      {/* Navbar */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg shadow-lg border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => handleNav('home')}>
-            <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
-              <Leaf className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <span className="font-bold text-xl tracking-tight">SecureWealth</span>
-              <span className="block text-[10px] text-slate-500 -mt-1">Advisory</span>
-            </div>
-          </div>
-
-          <nav className="hidden md:flex items-center gap-8">
-            <button onClick={() => handleNav('home')} className="text-sm font-medium text-slate-600 hover:text-slate-900">Home</button>
-            <button onClick={() => handleNav('about')} className="text-sm font-medium text-slate-600 hover:text-slate-900">About Me</button>
-            <button onClick={() => handleNav('services')} className="text-sm font-medium text-slate-600 hover:text-slate-900">Services</button>
-            <button className="text-sm font-medium text-emerald-600">Contact</button>
-          </nav>
-
-          <button onClick={() => handleNav('contact')} className="hidden md:block px-6 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-2xl hover:bg-emerald-700 transition">
-            Book Consultation
-          </button>
-        </div>
-      </header>
+      <Navbar currentPage="contact" onNavigate={onNavigate} />
 
       {/* Hero */}
       <section className="pt-32 pb-20 bg-[url('https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg')] bg-cover bg-center relative">
@@ -377,7 +391,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
               Book Your Free Consultation
             </h1>
             <p className="text-xl text-white/90 max-w-2xl mx-auto">
-              One conversation can transform your financial future. I'm here to help you every step of the way.
+              One conversation with Gayatri Rajput can transform your financial future.
             </p>
           </motion.div>
         </div>
@@ -411,9 +425,9 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 <h3 className="text-2xl font-semibold mb-2">{option.title}</h3>
                 <p className="text-emerald-600 font-medium mb-1">{option.duration}</p>
                 <p className="text-slate-600 text-sm mb-8">{option.description}</p>
-                <a href={whatsappUrl} target="_blank" className="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 rounded-2xl transition">
+                <button onClick={goToContactForm} className="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 rounded-2xl transition">
                   Book Now
-                </a>
+                </button>
               </motion.div>
             ))}
           </div>
@@ -452,10 +466,10 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
                 <div className="text-center py-12">
                   <CheckCircle2 className="w-20 h-20 text-emerald-500 mx-auto mb-6" />
                   <h3 className="text-3xl font-bold mb-4">Thank You!</h3>
-                  <p className="text-slate-600">Your consultation request has been received. I'll get back to you soon.</p>
+                  <p className="text-slate-600">Your consultation request has been received. Gayatri Rajput will get back to you soon.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6" id="contact-form">
                   <h3 className="text-3xl font-semibold mb-2 text-slate-900">Send a Message</h3>
 
                   <div className="grid md:grid-cols-2 gap-6">
@@ -507,46 +521,41 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-slate-900 text-slate-300 py-16">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
-          <div>
-            <div className="flex items-center gap-3 text-white mb-4">
-              <Leaf className="w-8 h-8 text-emerald-500" />
-              <span className="text-2xl font-bold">SecureWealth</span>
+      {/* Floating Story Cards */}
+      <AnimatePresence>
+        {showFloatingCard && (
+          <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 60 }} className="fixed bottom-24 right-6 z-40 w-80 hidden lg:block">
+            <div className="bg-white rounded-3xl shadow-xl p-5 border border-slate-100">
+              <div className="flex justify-between items-start mb-3">
+                <span className="text-3xl">{floatingStories[currentStory].emoji}</span>
+                <button onClick={() => setShowFloatingCard(false)}><X size={18} /></button>
+              </div>
+              <p className="text-sm text-slate-700 mb-4">{floatingStories[currentStory].text}</p>
+              <button onClick={goToContactForm} className="text-emerald-600 text-sm font-semibold hover:text-emerald-700">{floatingStories[currentStory].btn} →</button>
             </div>
-            <p className="text-sm">Professional financial advisory helping Indian families build, protect and grow their wealth with clarity and confidence.</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Exit Intent Popup */}
+      <AnimatePresence>
+        {showPopup && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4">
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white rounded-3xl max-w-md w-full p-8 relative">
+              <button onClick={() => setShowPopup(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><X size={26} /></button>
+              <div className="text-center">
+                <Shield className="mx-auto w-16 h-16 text-emerald-600 mb-6" />
+                <h3 className="text-2xl font-bold mb-2">Before You Leave...</h3>
+                <p className="text-slate-600">Are you financially prepared for unexpected events and family security?</p>
+              </div>
+              <div className="mt-8 flex flex-col gap-3">
+                <button onClick={goToContactForm} className="w-full py-4 bg-emerald-600 text-white rounded-2xl font-semibold">Book Free Consultation</button>
+                <a href={whatsappUrl} target="_blank" className="w-full py-4 border border-slate-300 text-center rounded-2xl font-semibold">Talk on WhatsApp</a>
+              </div>
+            </motion.div>
           </div>
-          <div>
-            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
-              <li><button onClick={() => handleNav('home')} className="hover:text-white">Home</button></li>
-              <li><button onClick={() => handleNav('about')} className="hover:text-white">About Me</button></li>
-              <li><button onClick={() => handleNav('services')} className="hover:text-white">Services</button></li>
-              <li><button className="text-emerald-400">Contact</button></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-4">Services</h4>
-            <ul className="space-y-2 text-sm">
-              <li>Mutual Funds & SIPs</li>
-              <li>Life & Health Insurance</li>
-              <li>Retirement Planning</li>
-              <li>Debt Management</li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-4">Contact</h4>
-            <p className="text-sm">Hyderabad, Telangana, India</p>
-            <p className="text-sm mt-1">+91 99999 99999</p>
-            <a href={whatsappUrl} target="_blank" className="text-emerald-400 hover:underline block mt-2">Chat on WhatsApp</a>
-          </div>
-        </div>
-        <div className="text-center text-xs text-slate-500 mt-16 border-t border-slate-800 pt-8">
-          © {new Date().getFullYear()} SecureWealth Advisory. All Rights Reserved.<br />
-          Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully.
-        </div>
-      </footer>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

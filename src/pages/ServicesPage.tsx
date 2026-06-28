@@ -231,18 +231,22 @@
 //   );
 // }
 
+import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import {
   TrendingUp, Shield, Heart, Car, Target, Wallet, CreditCard, Building2,
-  CheckCircle2, ArrowRight, MessageCircle, Leaf, BarChart3, Star, Award, Users
+  CheckCircle2, ArrowRight, MessageCircle, Leaf, BarChart3, Star, Award, Users,
+  X, Calendar
 } from 'lucide-react';
 
 interface ServicesPageProps {
   onNavigate: (page: string) => void;
 }
 
-const whatsappUrl = 'https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20your%20services.%20Can%20we%20discuss?';
+const whatsappUrl = 'https://wa.me/919296566623?text=Hi%2C%20I%27m%20interested%20in%20your%20services.%20Can%20we%20discuss?';
 
 const serviceDetails = [
   {
@@ -250,7 +254,7 @@ const serviceDetails = [
     icon: TrendingUp,
     title: 'Investment Planning',
     subtitle: 'Grow your wealth systematically',
-    image: 'https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=700',
+    image: 'https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=1200',
     description: "Smart investing isn't about chasing returns — it's about building a disciplined strategy aligned with your goals and risk tolerance.",
     services: ['Mutual Fund Portfolio Construction', 'SIP Planning (₹500/month onwards)', 'ELSS Tax-saving Investments', 'Goal-based Portfolio Management', 'Portfolio Review & Rebalancing'],
     benefits: ['Professional management without high fees', 'Tax-efficient investing', 'Regular performance tracking'],
@@ -260,7 +264,7 @@ const serviceDetails = [
     icon: Shield,
     title: 'Insurance Planning',
     subtitle: 'Protect what matters most',
-    image: 'https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=700',
+    image: 'https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=1200',
     description: "The right insurance ensures that one unexpected event doesn't wipe out years of hard work.",
     services: ['Term Life Insurance (₹1Cr+ cover)', 'Health Insurance & Family Floater', 'Critical Illness Cover', 'Motor Insurance', 'Personal Accident Insurance'],
     benefits: ['Comprehensive family protection', 'Claim assistance', 'Annual policy review'],
@@ -270,7 +274,7 @@ const serviceDetails = [
     icon: Leaf,
     title: 'Retirement & Wealth Planning',
     subtitle: 'Secure your golden years',
-    image: 'https://images.pexels.com/photos/4386370/pexels-photo-4386370.jpeg?auto=compress&cs=tinysrgb&w=700',
+    image: 'https://images.pexels.com/photos/4386370/pexels-photo-4386370.jpeg?auto=compress&cs=tinysrgb&w=1200',
     description: "Retirement is a financial number. We help you calculate it and build a clear roadmap to achieve it.",
     services: ['Retirement Corpus Calculation', 'NPS & EPF Optimisation', 'Child Education Planning', 'Home Purchase Planning'],
     benefits: ['Inflation-adjusted projections', 'Tax-efficient strategies', 'Peace of mind'],
@@ -280,67 +284,83 @@ const serviceDetails = [
     icon: BarChart3,
     title: 'Financial Health & Debt Management',
     subtitle: 'Take full control of your money',
-    image: 'https://images.pexels.com/photos/7681456/pexels-photo-7681456.jpeg?auto=compress&cs=tinysrgb&w=700',
+    image: 'https://images.pexels.com/photos/7681456/pexels-photo-7681456.jpeg?auto=compress&cs=tinysrgb&w=1200',
     description: 'We help you reduce financial stress through better budgeting, faster debt repayment, and smart cash flow management.',
     services: ['Monthly Budget Planning', 'Debt Consolidation Strategy', 'Emergency Fund Creation', 'Financial Health Assessment'],
     benefits: ['Faster debt freedom', 'Better cash flow', 'Reduced financial anxiety'],
   },
 ];
 
+const floatingStories = [
+  { emoji: "💡", text: "Rahul started investing ₹2,000/month at age 25. Today he is on track to build significant long-term wealth.", btn: "Learn More" },
+  { emoji: "🏥", text: "One medical emergency can impact years of savings. Health insurance protects your family's finances.", btn: "Get Protected" },
+  { emoji: "👨‍👩‍👧", text: "A term insurance policy can secure your family's future even when you're not around.", btn: "Know More" },
+  { emoji: "📈", text: "Small SIP investments today can create financial freedom tomorrow.", btn: "Start Investing" },
+];
+
 function Counter({ end, suffix = "" }: { end: number; suffix?: string }) {
   const [count, setCount] = useState(0);
-
   useEffect(() => {
     let start = 0;
-    const duration = 2000;
+    const duration = 1800;
     const increment = Math.ceil(end / (duration / 30));
-
     const timer = setInterval(() => {
       start += increment;
       if (start >= end) {
         setCount(end);
         clearInterval(timer);
-      } else {
-        setCount(start);
-      }
+      } else setCount(start);
     }, 30);
-
     return () => clearInterval(timer);
   }, [end]);
-
   return <span className="text-5xl font-bold text-emerald-600">{count}{suffix}</span>;
 }
 
 export default function ServicesPage({ onNavigate }: ServicesPageProps) {
+  const [showPopup, setShowPopup] = useState(false);
+  const [currentStory, setCurrentStory] = useState(0);
+  const [showFloatingCard, setShowFloatingCard] = useState(true);
+
+  // Exit Intent Popup
+  useEffect(() => {
+    if (localStorage.getItem('hasSeenExitPopup')) return;
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY < 10) {
+        setShowPopup(true);
+        localStorage.setItem('hasSeenExitPopup', 'true');
+      }
+    };
+    const handleScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.75) {
+        setTimeout(() => {
+          setShowPopup(true);
+          localStorage.setItem('hasSeenExitPopup', 'true');
+        }, 20000);
+      }
+    };
+    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  // Floating Stories Rotation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentStory(prev => (prev + 1) % floatingStories.length);
+    }, 20000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const goToContactForm = () => onNavigate('contact');
+
   return (
     <div className="bg-slate-50 text-slate-900 min-h-screen">
-      {/* Navbar - Same as HomePage */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg shadow-lg border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => onNavigate('home')}>
-            <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
-              <Leaf className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <span className="font-bold text-xl tracking-tight">SecureWealth</span>
-              <span className="block text-[10px] text-slate-500 -mt-1">Advisory</span>
-            </div>
-          </div>
+      <Navbar currentPage="services" onNavigate={onNavigate} />
 
-          <nav className="hidden md:flex items-center gap-8">
-            <button onClick={() => onNavigate('home')} className="text-sm font-medium text-slate-600 hover:text-slate-900">Home</button>
-            <button onClick={() => onNavigate('about')} className="text-sm font-medium text-slate-600 hover:text-slate-900">About Me</button>
-            <button className="text-sm font-medium text-emerald-600">Services</button>
-            <button onClick={() => onNavigate('contact')} className="text-sm font-medium text-slate-600 hover:text-slate-900">Contact</button>
-          </nav>
-
-          <button onClick={() => onNavigate('contact')} className="hidden md:block px-6 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-2xl hover:bg-emerald-700 transition">
-            Book Consultation
-          </button>
-        </div>
-      </header>
-
-      {/* Hero with Background Image */}
+      {/* Hero Section */}
       <section className="pt-32 pb-24 bg-[url('https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg')] bg-cover bg-center relative">
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/70 via-slate-900/60 to-slate-900/80" />
         <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
@@ -353,13 +373,13 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
               <span className="text-emerald-400">Under One Trusted Roof</span>
             </h1>
             <p className="text-xl text-white/90 max-w-2xl mx-auto">
-              From investments to insurance and retirement — expert guidance for every stage of your financial life.
+              Expert guidance by Gayatri Rajput for investments, insurance, retirement and complete financial peace of mind.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Services List */}
+      {/* Services List - Original Structure Kept */}
       <div className="max-w-7xl mx-auto px-6 py-20">
         {serviceDetails.map((service, index) => (
           <motion.section
@@ -371,12 +391,14 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
             className="mb-24 last:mb-0"
           >
             <div className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center ${index % 2 === 1 ? 'lg:[&>div:first-child]:order-2' : ''}`}>
-              {/* Smaller Image - 50% size */}
-              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-100 max-w-[85%] mx-auto lg:mx-0">
-                <img src={service.image} alt={service.title} className="w-full h-[320px] object-cover" />
+              <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+                <img 
+                  src={service.image} 
+                  alt={service.title} 
+                  className="w-full h-[280px] md:h-[380px] lg:h-[420px] object-cover" 
+                />
               </div>
 
-              {/* Content */}
               <div className="space-y-8">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center">
@@ -416,7 +438,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
                 </div>
 
                 <div className="flex flex-wrap gap-4 pt-6">
-                  <button onClick={() => onNavigate('contact')} className="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-2xl transition-all flex items-center gap-3">
+                  <button onClick={goToContactForm} className="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-2xl transition-all flex items-center gap-3">
                     Get Personalized Plan <ArrowRight className="w-5 h-5" />
                   </button>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="px-8 py-4 border border-slate-300 hover:border-emerald-600 text-slate-800 font-semibold rounded-2xl flex items-center gap-3 transition-all">
@@ -429,7 +451,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
         ))}
       </div>
 
-      {/* Why Choose Us */}
+      {/* Why Choose Us - Original */}
       <section className="py-20 bg-white border-t border-slate-100">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
@@ -456,7 +478,7 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
         </div>
       </section>
 
-      {/* Impact / Achievements Section */}
+      {/* Impact / Achievements Section - Original */}
       <section className="py-20 bg-emerald-50">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h2 className="text-4xl font-bold text-slate-900 mb-4">Impact So Far</h2>
@@ -478,13 +500,13 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
         </div>
       </section>
 
-      {/* Final CTA - Reduced Height */}
+      {/* Final CTA */}
       <section className="py-16 bg-emerald-600 text-white">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-4xl font-bold mb-4">Ready to Secure Your Financial Future?</h2>
           <p className="text-lg mb-8 opacity-90">Book your free consultation today.</p>
           <div className="flex justify-center gap-5 flex-wrap">
-            <button onClick={() => onNavigate('contact')} className="px-10 py-4 bg-white text-emerald-700 font-semibold rounded-2xl text-lg hover:bg-slate-100 transition">
+            <button onClick={goToContactForm} className="px-10 py-4 bg-white text-emerald-700 font-semibold rounded-2xl text-lg hover:bg-slate-100 transition">
               Book Free Consultation
             </button>
             <a href={whatsappUrl} target="_blank" className="px-10 py-4 border-2 border-white font-semibold rounded-2xl text-lg hover:bg-white hover:text-emerald-700 transition">
@@ -494,50 +516,42 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
         </div>
       </section>
 
-      {/* Footer - Same as HomePage */}
-      <footer className="bg-slate-900 text-slate-300 py-16">
-        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
-          <div>
-            <div className="flex items-center gap-3 text-white mb-4">
-              <Leaf className="w-8 h-8 text-emerald-500" />
-              <span className="text-2xl font-bold">SecureWealth</span>
+
+      {/* Floating Story Cards */}
+      <AnimatePresence>
+        {showFloatingCard && (
+          <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 60 }} className="fixed bottom-24 right-6 z-40 w-80 hidden lg:block">
+            <div className="bg-white rounded-3xl shadow-xl p-5 border border-slate-100">
+              <div className="flex justify-between items-start mb-3">
+                <span className="text-3xl">{floatingStories[currentStory].emoji}</span>
+                <button onClick={() => setShowFloatingCard(false)}><X size={18} /></button>
+              </div>
+              <p className="text-sm text-slate-700 mb-4">{floatingStories[currentStory].text}</p>
+              <button onClick={goToContactForm} className="text-emerald-600 text-sm font-semibold hover:text-emerald-700">{floatingStories[currentStory].btn} →</button>
             </div>
-            <p className="text-sm">Professional financial advisory helping Indian families build, protect and grow their wealth with clarity and confidence.</p>
-          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-          <div>
-            <h4 className="font-semibold text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
-              <li><button onClick={() => onNavigate('home')} className="hover:text-white">Home</button></li>
-              <li><button onClick={() => onNavigate('about')} className="hover:text-white">About Me</button></li>
-              <li><button className="text-emerald-400">Services</button></li>
-              <li><button onClick={() => onNavigate('contact')} className="hover:text-white">Contact</button></li>
-            </ul>
+      {/* Exit Intent Popup */}
+      <AnimatePresence>
+        {showPopup && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4">
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white rounded-3xl max-w-md w-full p-8 relative">
+              <button onClick={() => setShowPopup(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><X size={26} /></button>
+              <div className="text-center">
+                <Shield className="mx-auto w-16 h-16 text-emerald-600 mb-6" />
+                <h3 className="text-2xl font-bold mb-2">Before You Leave...</h3>
+                <p className="text-slate-600">Are you financially prepared for unexpected events and family security?</p>
+              </div>
+              <div className="mt-8 flex flex-col gap-3">
+                <button onClick={goToContactForm} className="w-full py-4 bg-emerald-600 text-white rounded-2xl font-semibold">Book Free Consultation</button>
+                <a href={whatsappUrl} target="_blank" className="w-full py-4 border border-slate-300 text-center rounded-2xl font-semibold">Talk on WhatsApp</a>
+              </div>
+            </motion.div>
           </div>
-
-          <div>
-            <h4 className="font-semibold text-white mb-4">Services</h4>
-            <ul className="space-y-2 text-sm">
-              <li>Mutual Funds & SIPs</li>
-              <li>Life & Health Insurance</li>
-              <li>Retirement Planning</li>
-              <li>Debt Management</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-white mb-4">Contact</h4>
-            <p className="text-sm">Hyderabad, Telangana, India</p>
-            <p className="text-sm mt-1">+91 99999 99999</p>
-            <a href={whatsappUrl} target="_blank" className="text-emerald-400 hover:underline block mt-2">Chat on WhatsApp</a>
-          </div>
-        </div>
-
-        <div className="text-center text-xs text-slate-500 mt-16 border-t border-slate-800 pt-8">
-          © {new Date().getFullYear()} SecureWealth Advisory. All Rights Reserved.<br />
-          Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully.
-        </div>
-      </footer>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

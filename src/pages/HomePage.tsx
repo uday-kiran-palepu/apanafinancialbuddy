@@ -1014,26 +1014,484 @@
 //   );
 // } 
 
+// import { useEffect, useState } from 'react';
+// import { motion, useScroll, useTransform } from 'framer-motion';
+// import {
+//   TrendingUp, Shield, Heart, Car, Target, Wallet, CreditCard, Building2,
+//   ChevronDown, Star, MessageCircle, Award, Clock, ArrowRight, AlertTriangle,
+//   Leaf, Menu, X, Trophy, BarChart3, ChevronLeft, ChevronRight
+// } from 'lucide-react';
+
+// interface HomePageProps {
+//   onNavigate: (page: string) => void;
+// }
+
+// const whatsappUrl = 'https://wa.me/919296566623?text=Hi%2C%20I%27m%20interested%20in%20a%20free%20financial%20consultation.';
+
+// const navLinks = [
+//   { id: 'home', label: 'Home' },
+//   { id: 'about', label: 'About Me' },
+//   { id: 'services', label: 'Services', isPage: true },
+//   { id: 'contact', label: 'Contact', isPage: true },
+// ];
+
+// const services = [
+//   { icon: TrendingUp, title: 'Mutual Fund Planning', desc: 'Curated portfolios aligned with your risk profile and long-term wealth goals.' },
+//   { icon: BarChart3, title: 'SIP Guidance', desc: 'Structured SIP strategies to build disciplined, automated investments.' },
+//   { icon: Leaf, title: 'Wealth Growth Strategy', desc: 'Goal-based, tax-efficient strategies to grow and protect your net worth.' },
+//   { icon: Heart, title: 'Health Insurance', desc: 'Comprehensive health coverage for you and your family with cashless benefits.' },
+//   { icon: Shield, title: 'Life Insurance', desc: 'Term and protection plans to secure your family’s lifestyle and future.' },
+//   { icon: Car, title: 'Motor Insurance', desc: 'Car and bike insurance with hassle-free claims and reliable coverage.' },
+//   { icon: Wallet, title: 'Budget Planning', desc: 'Simple, realistic budgeting frameworks to control monthly cash flow.' },
+//   { icon: CreditCard, title: 'Expense Management', desc: 'Track, optimise, and reduce non-essential spending with practical steps.' },
+//   { icon: AlertTriangle, title: 'Debt Clearance Strategy', desc: 'Structured repayment plans to exit high-interest debt faster and smarter.' },
+//   { icon: Building2, title: 'Loan Guidance', desc: 'Support in choosing and managing home, education, or personal loans.' },
+//   { icon: Clock, title: 'Retirement Planning', desc: 'Plan for a stress-free retirement with inflation-adjusted income strategies.' },
+//   { icon: Target, title: 'Financial Goal Planning', desc: 'Education, marriage, home purchase, and milestone-based financial planning.' },
+// ];
+
+// const faqs = [
+//   { q: 'What is SIP?', a: 'A Systematic Investment Plan (SIP) allows you to invest a fixed amount regularly into mutual funds, helping you build wealth gradually through disciplined investing.' },
+//   { q: 'Why is financial planning important?', a: 'Financial planning gives structure to your money, protects your family, prepares you for emergencies, and keeps you on track for long-term goals like education and retirement.' },
+//   { q: 'How does insurance help?', a: 'Insurance protects your family, health, income, and assets so that unexpected events do not derail your financial stability and long-term plans.' },
+//   { q: 'Is the consultation free?', a: 'Yes, the initial consultation is completely free with no obligation.' },
+//   { q: 'How do I start investing?', a: 'You can start with a simple discussion about your goals, risk profile, and time horizon.' },
+// ];
+
+// const testimonials = [
+//   { name: 'Rahul Sharma', role: 'Government Employee, Nashik', text: 'Gayatri ji explained everything in very simple language. My SIPs and mutual funds are now properly planned. Feeling much more confident.' },
+//   { name: 'Priya Patel', role: 'Teacher, Nashik', text: 'She helped us with life insurance and child education planning. Very patient and honest guidance. Highly recommended.' },
+//   { name: 'Sanjay Verma', role: 'Business Owner, Pune', text: 'We cleared our debts and restructured our investments. The plan is practical and easy to follow.' },
+//   { name: 'Neha Gupta', role: 'IT Professional, Mumbai', text: 'Got clear guidance on health insurance and retirement planning. Gayatri ji is very knowledgeable.' },
+//   { name: 'Amit Singh', role: 'Shop Owner, Nashik', text: 'She reviewed all our policies and investments. Saved us money and gave peace of mind.' },
+// ];
+
+// function useScrollNav() {
+//   const [scrolled, setScrolled] = useState(false);
+//   useEffect(() => {
+//     const handler = () => setScrolled(window.scrollY > 40);
+//     handler();
+//     window.addEventListener('scroll', handler);
+//     return () => window.removeEventListener('scroll', handler);
+//   }, []);
+//   return scrolled;
+// }
+
+// function FAQItem({ q, a }: { q: string; a: string }) {
+//   const [open, setOpen] = useState(false);
+//   return (
+//     <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white/70 backdrop-blur-sm shadow-sm">
+//       <button className="w-full text-left px-6 py-5 flex items-center justify-between hover:bg-gray-50" onClick={() => setOpen(!open)}>
+//         <span className="font-semibold text-slate-900">{q}</span>
+//         <ChevronDown className={`w-5 h-5 text-gray-500 transition-transform ${open ? 'rotate-180' : ''}`} />
+//       </button>
+//       {open && <div className="px-6 pb-6 text-gray-600 text-[15px]">{a}</div>}
+//     </div>
+//   );
+// }
+
+// function TestimonialsCarousel() {
+//   const [current, setCurrent] = useState(0);
+//   const next = () => setCurrent((prev) => (prev + 1) % testimonials.length);
+//   const prev = () => setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+
+//   return (
+//     <div className="relative mt-10">
+//       <div className="overflow-hidden rounded-3xl">
+//         <motion.div
+//           key={current}
+//           initial={{ opacity: 0, x: 30 }}
+//           animate={{ opacity: 1, x: 0 }}
+//           className="bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm min-h-[200px] flex flex-col"
+//         >
+//           <div className="flex items-start justify-between">
+//             <div className="flex items-center gap-3">
+//               <div className="h-10 w-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-sm">
+//                 {testimonials[current].name.split(' ').map(n => n[0]).join('')}
+//               </div>
+//               <div>
+//                 <p className="font-semibold text-slate-900">{testimonials[current].name}</p>
+//                 <p className="text-xs text-slate-500">{testimonials[current].role}</p>
+//               </div>
+//             </div>
+//             <div className="flex text-amber-400">
+//               {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+//             </div>
+//           </div>
+//           <p className="mt-5 text-slate-700 leading-relaxed flex-1">“{testimonials[current].text}”</p>
+//         </motion.div>
+//       </div>
+
+//       <div className="flex justify-center gap-4 mt-8">
+//         <button onClick={prev} className="p-4 bg-white rounded-full shadow hover:bg-slate-50 transition border border-slate-200">
+//           <ChevronLeft className="w-5 h-5" />
+//         </button>
+//         <button onClick={next} className="p-4 bg-white rounded-full shadow hover:bg-slate-50 transition border border-slate-200">
+//           <ChevronRight className="w-5 h-5" />
+//         </button>
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default function HomePage({ onNavigate }: HomePageProps) {
+//   const [mobileOpen, setMobileOpen] = useState(false);
+
+//   const [form, setForm] = useState({
+//     full_name: '', age: '', occupation: '', monthly_income: '',
+//     contact_number: '', email: '', location: ''
+//   });
+
+//   const scrolled = useScrollNav();
+//   const { scrollYProgress } = useScroll();
+//   const heroY = useTransform(scrollYProgress, [0, 0.25], [0, -25]);
+
+//   const handleSubmit = (e: React.FormEvent) => {
+//     e.preventDefault();
+//     if (!form.full_name || !form.contact_number || !form.email) return;
+//     setTimeout(() => window.open(whatsappUrl, '_blank'), 800);
+//   };
+
+//   const handleNavClick = (id: string, isPage: boolean = false) => {
+//     setMobileOpen(false);
+
+//     if (isPage) {
+//       onNavigate(id);           // Let the target page handle scroll to top
+//     } else {
+//       // Scroll to section on same page
+//       const el = document.getElementById(id);
+//       if (el) {
+//         const offset = 85;
+//         const elementPosition = el.getBoundingClientRect().top;
+//         const offsetPosition = elementPosition + window.scrollY - offset;
+//         window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+//       }
+//     }
+//   };
+
+//   const goToContactForm = () => {
+//     onNavigate('contact');
+//     // Try to scroll to form after navigation
+//     setTimeout(() => {
+//       const formEl = document.getElementById('contact-form');
+//       if (formEl) {
+//         formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+//       } else {
+//         window.scrollTo({ top: 0, behavior: 'smooth' });
+//       }
+//     }, 500);
+//   };
+
+//   const globalSectionCtas = (
+//     <div className="flex flex-wrap gap-4 justify-center mt-8">
+//       <button onClick={goToContactForm} className="px-8 py-3.5 rounded-2xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-700 flex items-center gap-2 transition">
+//         Book Free Consultation <ArrowRight className="w-4 h-4" />
+//       </button>
+//       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 rounded-2xl border border-slate-300 bg-white text-slate-800 font-semibold hover:border-emerald-600 flex items-center gap-2 transition">
+//         <MessageCircle className="w-4 h-4" /> Talk on WhatsApp
+//       </a>
+//     </div>
+//   );
+
+//   return (
+//     <div className="bg-slate-50 text-slate-900 min-h-screen overflow-x-hidden">
+//       {/* Navbar */}
+//       <header className={`fixed top-0 inset-x-0 z-50 transition-all ${scrolled ? 'bg-white/95 backdrop-blur-lg shadow-lg border-b border-slate-200' : 'bg-transparent'}`}>
+//         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+//           <div className="flex items-center gap-3 cursor-pointer" onClick={() => handleNavClick('home')}>
+//             <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+//               <Leaf className="w-5 h-5 text-white" />
+//             </div>
+//             <div>
+//               <span className="font-bold text-xl tracking-tight">Apanafinancialbuddy</span>
+//             </div>
+//           </div>
+
+//           <nav className="hidden md:flex items-center gap-8">
+//             {navLinks.map(link => (
+//               <button 
+//                 key={link.id} 
+//                 onClick={() => handleNavClick(link.id, link.isPage)} 
+//                 className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+//               >
+//                 {link.label}
+//               </button>
+//             ))}
+//           </nav>
+
+//           <button onClick={goToContactForm} className="hidden md:block px-6 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-2xl hover:bg-emerald-700 transition">
+//             Book Consultation
+//           </button>
+
+//           <button className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
+//             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+//           </button>
+//         </div>
+
+//         {mobileOpen && (
+//           <div className="md:hidden bg-white border-t py-6 px-6 shadow-xl">
+//             <div className="flex flex-col gap-6 text-lg font-medium">
+//               {navLinks.map(link => (
+//                 <button 
+//                   key={link.id} 
+//                   onClick={() => handleNavClick(link.id, link.isPage)} 
+//                   className="text-left hover:text-emerald-600"
+//                 >
+//                   {link.label}
+//                 </button>
+//               ))}
+//               <button onClick={goToContactForm} className="mt-4 w-full bg-emerald-600 text-white py-3.5 rounded-2xl font-semibold">
+//                 Book Consultation
+//               </button>
+//             </div>
+//           </div>
+//         )}
+//       </header>
+
+//       <main className="pt-16">
+//         {/* HERO */}
+//         <section id="home" className="relative bg-gradient-to-br from-slate-50 via-white to-emerald-50 min-h-[90vh] flex items-center overflow-hidden">
+//           {/* ... Hero content same as before ... */}
+//           <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+//             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+//               <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow text-sm font-medium">
+//                 <Award className="text-amber-500" /> NISM • IRDAI Certified
+//               </div>
+
+//               <h1 className="text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
+//                 Build a Secure Financial Future with{' '}
+//                 <span className="text-emerald-600">Trusted Guidance</span>
+//               </h1>
+
+//               <p className="text-lg text-slate-600 max-w-lg">
+//                 Personalised investment planning, mutual fund guidance, insurance protection, and long-term wealth strategies for Indian families and professionals.
+//               </p>
+
+//               {globalSectionCtas}
+//             </motion.div>
+
+//             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex justify-center">
+//               <div className="relative w-full max-w-[82%]">
+//                 <motion.div animate={{ y: [0, -18, 0] }} transition={{ duration: 4.8, repeat: Infinity }} className="rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-100">
+//                   <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Gayatri Rajput" className="w-full h-[340px] object-cover" />
+//                 </motion.div>
+
+//                 <motion.div animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }} transition={{ duration: 5, repeat: Infinity }} className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-5 w-52 text-center z-10">
+//                   <p className="text-sm font-medium">“Finally, clarity on where my money is going”</p>
+//                   <div className="flex justify-center mt-3 text-amber-400">
+//                     {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+//                   </div>
+//                 </motion.div>
+
+//                 <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 4.5, repeat: Infinity }} className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 w-44 border border-slate-100 z-10">
+//                   <p className="text-xs text-slate-500 mb-2">Portfolio Growth</p>
+//                   <div className="h-16 bg-emerald-50 rounded-xl flex items-end justify-around p-2">
+//                     {[45, 68, 52, 88, 95].map((h, i) => (
+//                       <motion.div key={i} className="w-4 bg-emerald-500 rounded-t" animate={{ height: `${h}%` }} transition={{ duration: 2.8, repeat: Infinity }} />
+//                     ))}
+//                   </div>
+//                 </motion.div>
+//               </div>
+//             </motion.div>
+//           </div>
+//         </section>
+
+//         {/* ABOUT ME */}
+//         <section id="about" className="py-20 bg-white">
+//           <div className="max-w-7xl mx-auto px-6">
+//             <div className="grid lg:grid-cols-2 gap-16 items-center">
+//               <div>
+//                 <h2 className="text-4xl font-bold">About Gayatri Rajput</h2>
+//                 <p className="mt-6 text-lg text-slate-600">
+//                   NISM Certified SEBI Financial Mutual Fund Distributor and IRDAI POSP Insurance Agent with over 12 years of experience helping families achieve financial stability.
+//                 </p>
+//                 <div className="mt-10 grid grid-cols-2 gap-6">
+//                   <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+//                     <Trophy className="w-8 h-8 text-emerald-600 mb-3" />
+//                     <p className="font-semibold">NISM • SEBI Registered</p>
+//                     <p className="text-sm text-slate-600 mt-1">Mutual Fund Distributor</p>
+//                   </div>
+//                   <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
+//                     <Award className="w-8 h-8 text-emerald-600 mb-3" />
+//                     <p className="font-semibold">IRDAI Licensed</p>
+//                     <p className="text-sm text-slate-600 mt-1">Life &amp; Health Insurance Advisor</p>
+//                   </div>
+//                 </div>
+//                 {globalSectionCtas}
+//               </div>
+
+//               <div className="flex justify-center">
+//                 <motion.div whileHover={{ scale: 1.02 }} className="relative max-w-[60%]">
+//                   <img src="https://images.pexels.com/photos/7681091/pexels-photo-7681091.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gayatri Rajput" className="rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]" />
+//                 </motion.div>
+//               </div>
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* SERVICES SECTION */}
+//         <section id="services" className="py-20 bg-slate-50">
+//           <div className="max-w-7xl mx-auto px-6">
+//             <div className="text-center max-w-2xl mx-auto">
+//               <h2 className="text-4xl font-bold">Clarity, Protection & Growth for Your Money</h2>
+//               <p className="mt-4 text-slate-600">From mutual funds and SIPs to insurance and long-term wealth strategies, you get a single trusted partner for your entire financial journey.</p>
+//             </div>
+
+//             <div className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+//               {services.map((service, i) => (
+//                 <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} className="bg-white rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-all">
+//                   <div className="w-14 h-14 bg-slate-900 rounded-2xl flex items-center justify-center mb-6">
+//                     <service.icon className="w-7 h-7 text-emerald-400" />
+//                   </div>
+//                   <h3 className="text-xl font-semibold">{service.title}</h3>
+//                   <p className="mt-3 text-slate-600">{service.desc}</p>
+//                 </motion.div>
+//               ))}
+//             </div>
+//             <div className="mt-16 flex justify-center">{globalSectionCtas}</div>
+//           </div>
+//         </section>
+
+//         {/* FINANCIAL STRESS SECTION */}
+//         <section className="py-20 bg-white">
+//           <div className="max-w-7xl mx-auto px-6">
+//             <div className="grid lg:grid-cols-2 gap-12 items-start">
+//               <div>
+//                 <h2 className="text-4xl font-bold">From Financial Stress to Structured Stability</h2>
+//                 <p className="mt-6 text-slate-600">Many families struggle with scattered finances, rising debt, and lack of protection. We help you move from uncertainty to clarity.</p>
+//                 <div className="mt-10 space-y-8">
+//                   {[
+//                     { icon: Wallet, text: 'No savings discipline and irregular investments.' },
+//                     { icon: CreditCard, text: 'Increasing credit card and loan EMI burden.' },
+//                     { icon: Shield, text: 'No life or health insurance protection for the family.' },
+//                     { icon: TrendingUp, text: 'Random, unplanned investments based on tips or trends.' },
+//                     { icon: Clock, text: 'No clear retirement, education, or long-term financial plan.' },
+//                   ].map((item, i) => (
+//                     <div key={i} className="flex gap-5">
+//                       <div className="mt-1 w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center flex-shrink-0">
+//                         <item.icon className="w-5 h-5 text-rose-600" />
+//                       </div>
+//                       <p className="text-slate-700 pt-2">{item.text}</p>
+//                     </div>
+//                   ))}
+//                 </div>
+//                 <div className="mt-12">{globalSectionCtas}</div>
+//               </div>
+
+//               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} className="lg:pt-8">
+//                 <div className="bg-slate-900 text-white rounded-3xl overflow-hidden">
+//                   <img src="https://images.pexels.com/photos/669619/pexels-photo-669619.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Financial Success" className="w-full h-64 object-cover opacity-80" />
+//                   <div className="p-8">
+//                     <h3 className="uppercase text-emerald-400 text-sm font-semibold">Our Approach</h3>
+//                     <p className="text-2xl mt-3">A simple, practical plan that balances growth, protection, and peace of mind.</p>
+//                   </div>
+//                 </div>
+//               </motion.div>
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* TESTIMONIALS */}
+//         <section className="py-20 bg-slate-50">
+//           <div className="max-w-7xl mx-auto px-6">
+//             <h2 className="text-4xl font-bold text-center">Stories From Our Clients</h2>
+//             <p className="text-center text-slate-600 mt-3">Real people. Real results.</p>
+//             <TestimonialsCarousel />
+//             <div className="mt-12 flex justify-center">{globalSectionCtas}</div>
+//           </div>
+//         </section>
+
+//         {/* CONTACT FORM */}
+//         <section id="contact" className="py-20 bg-white">
+//           <div id="contact-form" className="max-w-4xl mx-auto px-6">
+//             <h2 className="text-4xl font-bold text-center">Share Your Details to Start Your Plan</h2>
+//             <p className="text-center text-slate-600 mt-3">Let’s build your financial future together</p>
+
+//             <form onSubmit={handleSubmit} className="mt-12 bg-slate-50 p-10 rounded-3xl">
+//               <div className="grid md:grid-cols-2 gap-6">
+//                 <input type="text" placeholder="Full Name *" required className="p-4 rounded-2xl border focus:border-emerald-500 outline-none" value={form.full_name} onChange={e => setForm({...form, full_name: e.target.value})} />
+//                 <input type="number" placeholder="Age" className="p-4 rounded-2xl border focus:border-emerald-500 outline-none" value={form.age} onChange={e => setForm({...form, age: e.target.value})} />
+//                 <input type="text" placeholder="Occupation" className="p-4 rounded-2xl border focus:border-emerald-500 outline-none" value={form.occupation} onChange={e => setForm({...form, occupation: e.target.value})} />
+//                 <input type="text" placeholder="Monthly Income (₹)" className="p-4 rounded-2xl border focus:border-emerald-500 outline-none" value={form.monthly_income} onChange={e => setForm({...form, monthly_income: e.target.value})} />
+//                 <input type="tel" placeholder="Contact Number *" required className="p-4 rounded-2xl border focus:border-emerald-500 outline-none" value={form.contact_number} onChange={e => setForm({...form, contact_number: e.target.value})} />
+//                 <input type="email" placeholder="Email ID *" required className="p-4 rounded-2xl border focus:border-emerald-500 outline-none" value={form.email} onChange={e => setForm({...form, email: e.target.value})} />
+//                 <input type="text" placeholder="City / Location" className="p-4 rounded-2xl border focus:border-emerald-500 outline-none md:col-span-2" value={form.location} onChange={e => setForm({...form, location: e.target.value})} />
+//               </div>
+//               <button type="submit" className="mt-8 w-full bg-emerald-600 text-white py-4 rounded-2xl font-semibold text-lg hover:bg-emerald-700 transition">Submit & Get Connected</button>
+//             </form>
+//           </div>
+//         </section>
+
+//         {/* FAQ */}
+//         <section className="py-20 bg-slate-50">
+//           <div className="max-w-4xl mx-auto px-6">
+//             <h2 className="text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+//             <div className="space-y-4">
+//               {faqs.map((faq, i) => <FAQItem key={i} q={faq.q} a={faq.a} />)}
+//             </div>
+//           </div>
+//         </section>
+
+//         {/* Footer */}
+//         <footer className="bg-slate-900 text-slate-300 py-16">
+//           <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+//             <div>
+//               <div className="flex items-center gap-3 text-white mb-4">
+//                 <Leaf className="w-8 h-8 text-emerald-500" />
+//                 <span className="text-2xl font-bold">Apanafinancialbuddy</span>
+//               </div>
+//               <p className="text-sm">Professional financial advisory by Gayatri Rajput helping families in Nashik & Maharashtra build, protect and grow their wealth.</p>
+//             </div>
+
+//             <div>
+//               <h4 className="font-semibold text-white mb-4">Quick Links</h4>
+//               <ul className="space-y-2 text-sm">
+//                 {navLinks.map(l => <li key={l.id}><button onClick={() => handleNavClick(l.id, l.isPage)} className="hover:text-white">{l.label}</button></li>)}
+//               </ul>
+//             </div>
+
+//             <div>
+//               <h4 className="font-semibold text-white mb-4">Services</h4>
+//               <ul className="space-y-2 text-sm">
+//                 <li>Mutual Funds & SIPs</li>
+//                 <li>Life & Health Insurance</li>
+//                 <li>Retirement Planning</li>
+//                 <li>Debt Management</li>
+//               </ul>
+//             </div>
+
+//             <div>
+//               <h4 className="font-semibold text-white mb-4">Contact</h4>
+//               <p className="text-sm">5064, SSRF Mall, Beside City Centre Mall,<br />New Nashik, Maharashtra 422008</p>
+//               <p className="text-sm mt-3">+91 92965 66623</p>
+//               <a href="mailto:giraserohansing@gmail.com" className="text-emerald-400 hover:underline block mt-1">giraserohansing@gmail.com</a>
+//               <a href={whatsappUrl} target="_blank" className="text-emerald-400 hover:underline block mt-3">Chat on WhatsApp</a>
+//             </div>
+//           </div>
+
+//           <div className="text-center text-xs text-slate-500 mt-16 border-t border-slate-800 pt-8">
+//             © {new Date().getFullYear()} Apanafinancialbuddy. All Rights Reserved.<br />
+//             Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully.
+//           </div>
+//         </footer>
+//       </main>
+//     </div>
+//   );
+// }
+
 import { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import {
   TrendingUp, Shield, Heart, Car, Target, Wallet, CreditCard, Building2,
   ChevronDown, Star, MessageCircle, Award, Clock, ArrowRight, AlertTriangle,
-  Leaf, Menu, X, Trophy, UserCheck, BarChart3
+  Leaf, Trophy, BarChart3, ChevronLeft, ChevronRight,
+  Users, Heart as HeartIcon, UserCheck, TrendingUp as GrowthIcon, X
 } from 'lucide-react';
 
-interface HomePageProps {
-  onNavigate: (page: string) => void;
-}
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 
-const whatsappUrl = 'https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20a%20free%20financial%20consultation.';
-
-const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About Me' },
-  { id: 'services', label: 'Services', isPage: true },
-  { id: 'contact', label: 'Contact', isPage: true },
-];
+const whatsappUrl = 'https://wa.me/919296566623?text=Hi%2C%20I%27m%20interested%20in%20a%20free%20financial%20consultation.';
 
 const services = [
   { icon: TrendingUp, title: 'Mutual Fund Planning', desc: 'Curated portfolios aligned with your risk profile and long-term wealth goals.' },
@@ -1059,15 +1517,26 @@ const faqs = [
 ];
 
 const testimonials = [
-  { name: 'Suresh Kumar', role: 'Government Employee, Delhi', text: 'The advisor explained everything in simple language. My mutual fund portfolio is finally aligned with my goals.' },
-  { name: 'Meena Sharma', role: 'Homemaker, Noida', text: 'We optimised our insurance and started SIPs for our children’s education. I feel much more secure now.' },
-  { name: 'Rajiv Tiwari', role: 'Business Owner, Gurgaon', text: 'We structured my loans and investments, which reduced stress and brought clarity to my monthly finances.' },
-  { name: 'Anita Verma', role: 'IT Professional, Bengaluru', text: 'The guidance was honest and transparent. Our family finally has a clear financial roadmap.' },
-  { name: 'Vikram Singh', role: 'Senior Manager, Pune', text: 'We created a retirement plan and rebalanced my investments. I now feel confident about the future.' },
-  { name: 'Priya Nair', role: 'Doctor, Kochi', text: 'A clear plan for insurance and investments has made our financial life far more organised.' },
+  { name: 'Rahul Sharma', role: 'Government Employee, Nashik', text: 'Gayatri ji explained everything in very simple language. My SIPs and mutual funds are now properly planned. Feeling much more confident.' },
+  { name: 'Priya Patel', role: 'Teacher, Nashik', text: 'She helped us with life insurance and child education planning. Very patient and honest guidance. Highly recommended.' },
+  { name: 'Sanjay Verma', role: 'Business Owner, Pune', text: 'We cleared our debts and restructured our investments. The plan is practical and easy to follow.' },
+  { name: 'Neha Gupta', role: 'IT Professional, Mumbai', text: 'Got clear guidance on health insurance and retirement planning. Gayatri ji is very knowledgeable.' },
+  { name: 'Amit Singh', role: 'Shop Owner, Nashik', text: 'She reviewed all our policies and investments. Saved us money and gave peace of mind.' },
 ];
 
-const rotatingTexts = ["Expert Guidance", "Smart Planning", "Proven Strategies", "Trusted Advice"];
+const realityCards = [
+  { icon: Users, title: "If your income stopped tomorrow, how long could your family manage?", desc: "Many families underestimate the importance of financial protection until an emergency happens.", cta: "Protect Your Family" },
+  { icon: HeartIcon, title: "What if a medical emergency happened next month?", desc: "A single health emergency can impact years of savings without proper insurance coverage.", cta: "Explore Health Protection" },
+  { icon: UserCheck, title: "Who will support your family's dreams if you're not there?", desc: "Life insurance is not about you. It is about protecting the people who depend on you.", cta: "Secure Their Future" },
+  { icon: GrowthIcon, title: "Will your retirement savings support your future lifestyle?", desc: "Small investments made today can create financial freedom tomorrow.", cta: "Start Retirement Planning" },
+];
+
+const floatingStories = [
+  { emoji: "💡", text: "Rahul started investing ₹2,000/month at age 25. Today he is on track to build significant long-term wealth.", btn: "Learn More" },
+  { emoji: "🏥", text: "One medical emergency can impact years of savings. Health insurance protects your family's finances.", btn: "Get Protected" },
+  { emoji: "👨‍👩‍👧", text: "A term insurance policy can secure your family's future even when you're not around.", btn: "Know More" },
+  { emoji: "📈", text: "Small SIP investments today can create financial freedom tomorrow.", btn: "Start Investing" },
+];
 
 function useScrollNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -1093,46 +1562,54 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   );
 }
 
-function TestimonialsMarquee() {
-  const [isPaused, setIsPaused] = useState(false);
-
-  const duplicated = [...testimonials, ...testimonials, ...testimonials];
+function TestimonialsCarousel() {
+  const [current, setCurrent] = useState(0);
+  const next = () => setCurrent((prev) => (prev + 1) % testimonials.length);
+  const prev = () => setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <div className="relative overflow-hidden mt-10" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
-      <motion.div 
-        className="flex gap-6"
-        animate={isPaused ? {} : { x: ['0%', '-50%'] }}
-        transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
-      >
-        {duplicated.map((t, idx) => (
-          <div key={`${t.name}-${idx}`} className="min-w-[280px] shrink-0 p-6 rounded-3xl border border-slate-100 bg-white/60 backdrop-blur-sm hover:shadow-md transition-all">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-sm">
-                  {t.name.split(' ').map(n => n[0]).join('')}
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-900">{t.name}</p>
-                  <p className="text-xs text-slate-500">{t.role}</p>
-                </div>
+    <div className="relative mt-10">
+      <div className="overflow-hidden rounded-3xl">
+        <motion.div
+          key={current}
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm min-h-[200px] flex flex-col"
+        >
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-sm">
+                {testimonials[current].name.split(' ').map(n => n[0]).join('')}
               </div>
-              <div className="flex text-amber-400">
-                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+              <div>
+                <p className="font-semibold text-slate-900">{testimonials[current].name}</p>
+                <p className="text-xs text-slate-500">{testimonials[current].role}</p>
               </div>
             </div>
-            <p className="mt-4 text-slate-700 text-sm leading-relaxed">{t.text}</p>
+            <div className="flex text-amber-400">
+              {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
+            </div>
           </div>
-        ))}
-      </motion.div>
+          <p className="mt-5 text-slate-700 leading-relaxed flex-1">“{testimonials[current].text}”</p>
+        </motion.div>
+      </div>
+
+      <div className="flex justify-center gap-4 mt-8">
+        <button onClick={prev} className="p-4 bg-white rounded-full shadow hover:bg-slate-50 transition border border-slate-200">
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button onClick={next} className="p-4 bg-white rounded-full shadow hover:bg-slate-50 transition border border-slate-200">
+          <ChevronRight className="w-5 h-5" />
+        </button>
+      </div>
     </div>
   );
 }
 
-export default function HomePage({ onNavigate }: HomePageProps) {
-  const [submitted, setSubmitted] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [currentText, setCurrentText] = useState(0);
+export default function HomePage({ onNavigate }: { onNavigate: (page: string) => void }) {
+  const [showPopup, setShowPopup] = useState(false);
+  const [currentStory, setCurrentStory] = useState(0);
+  const [showFloatingCard, setShowFloatingCard] = useState(true);
 
   const [form, setForm] = useState({
     full_name: '', age: '', occupation: '', monthly_income: '',
@@ -1141,32 +1618,18 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
   const scrolled = useScrollNav();
   const { scrollYProgress } = useScroll();
-  const heroY = useTransform(scrollYProgress, [0, 0.25], [0, -25]);
-
-  useEffect(() => {
-    const interval = setInterval(() => setCurrentText(prev => (prev + 1) % rotatingTexts.length), 2600);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.full_name || !form.contact_number || !form.email) return;
-    setSubmitted(true);
-    setTimeout(() => window.open(whatsappUrl, '_blank'), 1200);
+    setTimeout(() => window.open(whatsappUrl, '_blank'), 800);
   };
 
-  const handleNavClick = (id: string, isPage?: boolean) => {
-    if (isPage) onNavigate(id);
-    else {
-      const el = document.getElementById(id);
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
-    }
-    setMobileOpen(false);
-  };
+  const goToContactForm = () => onNavigate('contact');
 
   const globalSectionCtas = (
     <div className="flex flex-wrap gap-4 justify-center mt-8">
-      <button onClick={() => handleNavClick('contact')} className="px-8 py-3.5 rounded-2xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-700 flex items-center gap-2 transition">
+      <button onClick={goToContactForm} className="px-8 py-3.5 rounded-2xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-700 flex items-center gap-2 transition">
         Book Free Consultation <ArrowRight className="w-4 h-4" />
       </button>
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 rounded-2xl border border-slate-300 bg-white text-slate-800 font-semibold hover:border-emerald-600 flex items-center gap-2 transition">
@@ -1175,38 +1638,40 @@ export default function HomePage({ onNavigate }: HomePageProps) {
     </div>
   );
 
+  // Exit Intent Popup
+  useEffect(() => {
+    if (localStorage.getItem('hasSeenExitPopup')) return;
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY < 10) {
+        setShowPopup(true);
+        localStorage.setItem('hasSeenExitPopup', 'true');
+      }
+    };
+    const handleScroll = () => {
+      if (window.scrollY > window.innerHeight * 0.75) {
+        setTimeout(() => setShowPopup(true), 20000);
+        localStorage.setItem('hasSeenExitPopup', 'true');
+      }
+    };
+    document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  // Floating Stories Rotation
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentStory(prev => (prev + 1) % floatingStories.length);
+    }, 20000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="bg-slate-50 text-slate-900 min-h-screen overflow-x-hidden">
-      {/* Navbar */}
-      <header className={`fixed top-0 inset-x-0 z-50 transition-all ${scrolled ? 'bg-white/95 backdrop-blur-lg shadow-lg border-b border-slate-200' : 'bg-transparent'}`}>
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => handleNavClick('home')}>
-            <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
-              <Leaf className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <span className="font-bold text-xl tracking-tight">SecureWealth</span>
-              <span className="block text-[10px] text-slate-500 -mt-1">Advisory</span>
-            </div>
-          </div>
-
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map(link => (
-              <button key={link.id} onClick={() => handleNavClick(link.id, link.isPage)} className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
-                {link.label}
-              </button>
-            ))}
-          </nav>
-
-          <button onClick={() => onNavigate('contact')} className="hidden md:block px-6 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-2xl hover:bg-emerald-700 transition">
-            Book Consultation
-          </button>
-
-          <button className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </header>
+      <Navbar currentPage="home" onNavigate={onNavigate} />
 
       <main className="pt-16">
         {/* HERO SECTION */}
@@ -1214,52 +1679,32 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow text-sm font-medium">
-                <Award className="text-amber-500" /> AMFI • IRDAI Certified
+                <Award className="text-amber-500" /> NISM • IRDAI Certified
               </div>
-
               <h1 className="text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
                 Build a Secure Financial Future with{' '}
-                <motion.span key={currentText} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-emerald-600">
-                  {rotatingTexts[currentText]}
-                </motion.span>
+                <span className="text-emerald-600">Trusted Guidance</span>
               </h1>
-
               <p className="text-lg text-slate-600 max-w-lg">
-                Personalised investment planning, mutual fund guidance, insurance protection, and long-term wealth strategies for Indian families and professionals.
+                Personalised investment planning, mutual fund guidance, insurance protection, and long-term wealth strategies by Gayatri Rajput.
               </p>
-
               {globalSectionCtas}
             </motion.div>
 
-            {/* Right Side - Floating Image + Graph + Top Quote */}
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex justify-center">
               <div className="relative w-full max-w-[82%]">
-                <motion.div 
-                  animate={{ y: [0, -18, 0] }} 
-                  transition={{ duration: 4.8, repeat: Infinity }}
-                  className="rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-100"
-                >
-                  <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Certified Financial Advisor" className="w-full h-[340px] object-cover" />
+                <motion.div animate={{ y: [0, -18, 0] }} transition={{ duration: 4.8, repeat: Infinity }} className="rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-100">
+                  <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Gayatri Rajput" className="w-full h-[340px] object-cover" />
                 </motion.div>
 
-                {/* Top Right Floating Quote */}
-                <motion.div 
-                  animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }} 
-                  transition={{ duration: 5, repeat: Infinity }}
-                  className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-5 w-52 text-center z-10"
-                >
+                <motion.div animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }} transition={{ duration: 5, repeat: Infinity }} className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-5 w-52 text-center z-10">
                   <p className="text-sm font-medium">“Finally, clarity on where my money is going”</p>
                   <div className="flex justify-center mt-3 text-amber-400">
                     {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
                   </div>
                 </motion.div>
 
-                {/* Bottom Left Graph */}
-                <motion.div 
-                  animate={{ y: [0, 10, 0] }} 
-                  transition={{ duration: 4.5, repeat: Infinity }}
-                  className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 w-44 border border-slate-100 z-10"
-                >
+                <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 4.5, repeat: Infinity }} className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 w-44 border border-slate-100 z-10">
                   <p className="text-xs text-slate-500 mb-2">Portfolio Growth</p>
                   <div className="h-16 bg-emerald-50 rounded-xl flex items-end justify-around p-2">
                     {[45, 68, 52, 88, 95].map((h, i) => (
@@ -1277,15 +1722,14 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
-                <h2 className="text-4xl font-bold">About Me</h2>
+                <h2 className="text-4xl font-bold">About Gayatri Rajput</h2>
                 <p className="mt-6 text-lg text-slate-600">
-                  With over 12 years of experience as a Certified Financial Planner, I help Indian families and professionals achieve financial freedom through ethical, transparent, and goal-driven strategies.
+                  NISM Certified SEBI Financial Mutual Fund Distributor and IRDAI POSP Insurance Agent with over 12 years of experience helping families achieve financial stability.
                 </p>
-
                 <div className="mt-10 grid grid-cols-2 gap-6">
                   <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
                     <Trophy className="w-8 h-8 text-emerald-600 mb-3" />
-                    <p className="font-semibold">AMFI Registered</p>
+                    <p className="font-semibold">NISM • SEBI Registered</p>
                     <p className="text-sm text-slate-600 mt-1">Mutual Fund Distributor</p>
                   </div>
                   <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
@@ -1294,21 +1738,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                     <p className="text-sm text-slate-600 mt-1">Life &amp; Health Insurance Advisor</p>
                   </div>
                 </div>
-
                 {globalSectionCtas}
               </div>
-
-              <div className="relative flex justify-center lg:justify-end">
+              <div className="flex justify-center">
                 <motion.div whileHover={{ scale: 1.02 }} className="relative max-w-[60%]">
-                  <img 
-                    src="https://images.pexels.com/photos/7681091/pexels-photo-7681091.jpeg?auto=compress&cs=tinysrgb&w=600" 
-                    alt="Certified Financial Advisor" 
-                    className="rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]" 
-                  />
-                  <div className="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-lg p-4 text-center">
-                    <p className="text-emerald-600 font-semibold text-sm">12+ Years</p>
-                    <p className="text-xs text-slate-500">Experience</p>
-                  </div>
+                  <img src="https://images.pexels.com/photos/7681091/pexels-photo-7681091.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gayatri Rajput" className="rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]" />
                 </motion.div>
               </div>
             </div>
@@ -1322,7 +1756,6 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               <h2 className="text-4xl font-bold">Clarity, Protection & Growth for Your Money</h2>
               <p className="mt-4 text-slate-600">From mutual funds and SIPs to insurance and long-term wealth strategies, you get a single trusted partner for your entire financial journey.</p>
             </div>
-
             <div className="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {services.map((service, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} className="bg-white rounded-3xl p-8 border border-slate-100 hover:shadow-xl transition-all">
@@ -1334,8 +1767,31 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 </motion.div>
               ))}
             </div>
-
             <div className="mt-16 flex justify-center">{globalSectionCtas}</div>
+          </div>
+        </section>
+
+        {/* FINANCIAL REALITY CHECK SECTION */}
+        <section className="py-20 bg-white">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <h2 className="text-4xl font-bold">What Happens If Life Doesn't Go As Planned?</h2>
+              <p className="mt-4 text-slate-600 text-lg">Financial planning is not just about growing wealth. It is about protecting your family, preparing for uncertainty, and securing your future.</p>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {realityCards.map((card, i) => (
+                <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} whileHover={{ y: -8 }} className="bg-white border border-slate-100 rounded-3xl p-8 hover:shadow-2xl hover:border-emerald-200 transition-all">
+                  <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mb-6">
+                    <card.icon className="w-7 h-7 text-emerald-600" />
+                  </div>
+                  <h3 className="font-semibold text-xl leading-tight mb-3">{card.title}</h3>
+                  <p className="text-slate-600 mb-8">{card.desc}</p>
+                  <button onClick={goToContactForm} className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-semibold transition">
+                    {card.cta}
+                  </button>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -1346,7 +1802,6 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               <div>
                 <h2 className="text-4xl font-bold">From Financial Stress to Structured Stability</h2>
                 <p className="mt-6 text-slate-600">Many families struggle with scattered finances, rising debt, and lack of protection. We help you move from uncertainty to clarity.</p>
-
                 <div className="mt-10 space-y-8">
                   {[
                     { icon: Wallet, text: 'No savings discipline and irregular investments.' },
@@ -1363,10 +1818,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                     </div>
                   ))}
                 </div>
-
                 <div className="mt-12">{globalSectionCtas}</div>
               </div>
-
               <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} className="lg:pt-8">
                 <div className="bg-slate-900 text-white rounded-3xl overflow-hidden">
                   <img src="https://images.pexels.com/photos/669619/pexels-photo-669619.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Financial Success" className="w-full h-64 object-cover opacity-80" />
@@ -1383,19 +1836,18 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         {/* TESTIMONIALS */}
         <section className="py-20 bg-slate-50">
           <div className="max-w-7xl mx-auto px-6">
-            <h2 className="text-4xl font-bold text-center">Stories From Clients Who Took Action</h2>
+            <h2 className="text-4xl font-bold text-center">Stories From Our Clients</h2>
             <p className="text-center text-slate-600 mt-3">Real people. Real results.</p>
-            <TestimonialsMarquee />
+            <TestimonialsCarousel />
             <div className="mt-12 flex justify-center">{globalSectionCtas}</div>
           </div>
         </section>
 
         {/* CONTACT FORM */}
         <section id="contact" className="py-20 bg-white">
-          <div className="max-w-4xl mx-auto px-6">
+          <div id="contact-form" className="max-w-4xl mx-auto px-6">
             <h2 className="text-4xl font-bold text-center">Share Your Details to Start Your Plan</h2>
             <p className="text-center text-slate-600 mt-3">Let’s build your financial future together</p>
-
             <form onSubmit={handleSubmit} className="mt-12 bg-slate-50 p-10 rounded-3xl">
               <div className="grid md:grid-cols-2 gap-6">
                 <input type="text" placeholder="Full Name *" required className="p-4 rounded-2xl border focus:border-emerald-500 outline-none" value={form.full_name} onChange={e => setForm({...form, full_name: e.target.value})} />
@@ -1420,49 +1872,43 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </div>
           </div>
         </section>
-
-        {/* Footer */}
-        <footer className="bg-slate-900 text-slate-300 py-16">
-          <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
-            <div>
-              <div className="flex items-center gap-3 text-white mb-4">
-                <Leaf className="w-8 h-8 text-emerald-500" />
-                <span className="text-2xl font-bold">SecureWealth</span>
-              </div>
-              <p className="text-sm">Professional financial advisory helping Indian families build, protect and grow their wealth with clarity and confidence.</p>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-white mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-sm">
-                {navLinks.map(l => <li key={l.id}><button onClick={() => handleNavClick(l.id, l.isPage)} className="hover:text-white">{l.label}</button></li>)}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-white mb-4">Services</h4>
-              <ul className="space-y-2 text-sm">
-                <li>Mutual Funds & SIPs</li>
-                <li>Life & Health Insurance</li>
-                <li>Retirement Planning</li>
-                <li>Debt Management</li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-white mb-4">Contact</h4>
-              <p className="text-sm">Hyderabad, Telangana, India</p>
-              <p className="text-sm mt-1">+91 99999 99999</p>
-              <a href={whatsappUrl} target="_blank" className="text-emerald-400 hover:underline block mt-2">Chat on WhatsApp</a>
-            </div>
-          </div>
-
-          <div className="text-center text-xs text-slate-500 mt-16 border-t border-slate-800 pt-8">
-            © {new Date().getFullYear()} SecureWealth Advisory. All Rights Reserved.<br />
-            Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully.
-          </div>
-        </footer>
       </main>
+
+      {/* Floating Story Cards */}
+      <AnimatePresence>
+        {showFloatingCard && (
+          <motion.div initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 60 }} className="fixed bottom-24 right-6 z-40 w-80 hidden lg:block">
+            <div className="bg-white rounded-3xl shadow-xl p-5 border border-slate-100">
+              <div className="flex justify-between items-start mb-3">
+                <span className="text-3xl">{floatingStories[currentStory].emoji}</span>
+                <button onClick={() => setShowFloatingCard(false)}><X size={18} /></button>
+              </div>
+              <p className="text-sm text-slate-700 mb-4">{floatingStories[currentStory].text}</p>
+              <button onClick={goToContactForm} className="text-emerald-600 text-sm font-semibold hover:text-emerald-700">{floatingStories[currentStory].btn} →</button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Exit Intent Popup */}
+      <AnimatePresence>
+        {showPopup && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4">
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white rounded-3xl max-w-md w-full p-8 relative">
+              <button onClick={() => setShowPopup(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><X size={26} /></button>
+              <div className="text-center">
+                <Shield className="mx-auto w-16 h-16 text-emerald-600 mb-6" />
+                <h3 className="text-2xl font-bold mb-2">Before You Leave...</h3>
+                <p className="text-slate-600">Are you financially prepared for unexpected events and family security?</p>
+              </div>
+              <div className="mt-8 flex flex-col gap-3">
+                <button onClick={goToContactForm} className="w-full py-4 bg-emerald-600 text-white rounded-2xl font-semibold">Book Free Consultation</button>
+                <a href={whatsappUrl} target="_blank" className="w-full py-4 border border-slate-300 text-center rounded-2xl font-semibold">Talk on WhatsApp</a>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
