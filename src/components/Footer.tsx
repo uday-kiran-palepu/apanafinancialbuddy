@@ -174,7 +174,6 @@
 //     </footer>
 //   );
 // }
-
 import { Leaf, MessageCircle, Instagram, Facebook, Linkedin, Youtube } from 'lucide-react';
 
 interface FooterProps {
@@ -186,7 +185,6 @@ const whatsappUrl = 'https://wa.me/919296566623?text=Hi%2C%20I%27m%20interested%
 export default function Footer({ onNavigate }: FooterProps) {
   const handleNavigate = (page: string) => {
     onNavigate(page);
-    // Scroll to top after navigation
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 100);
@@ -194,11 +192,17 @@ export default function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="bg-slate-900 text-slate-300 py-16">
-      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10 lg:grid-cols-[30%_10%_20%_20%]">
         <div>
           <div className="flex items-center gap-3 text-white mb-4">
-            <Leaf className="w-8 h-8 text-emerald-500" />
-            <span className="text-2xl font-bold">Apanafinancialbuddy</span>
+            <div className="h-12 w-12 flex items-center justify-center">
+              <img 
+                src="https://raw.githubusercontent.com/uday-kiran-palepu/Website-Images/refs/heads/main/ChatGPT%20Image%20Jul%205%2C%202026%2C%2009_05_11%20PM.png" 
+                alt="Logo" 
+                className="h-20 w-20 object-contain" 
+              />
+            </div>
+            <span className="text-1xl font-bold tracking-tight">Apanafinancialbuddy</span>
           </div>
           <p className="text-sm">Professional financial advisory by Gayatri Rajput helping families in Nashik & Maharashtra build, protect and grow their wealth with trust and transparency.</p>
         </div>
@@ -226,18 +230,18 @@ export default function Footer({ onNavigate }: FooterProps) {
         <div>
           <h4 className="font-semibold text-white mb-4">Contact</h4>
           <p className="text-sm">5064, SSRF Mall, Beside City Centre Mall,<br />New Nashik, Maharashtra 422008</p>
-          <p className="text-sm mt-3">+91 92965 66623</p>
+          <p className="text-sm mt-3">+91 9503107592</p>
           <a href="mailto:giraserohansing@gmail.com" className="text-emerald-400 hover:underline block mt-1">giraserohansing@gmail.com</a>
           
           <div className="mt-6">
             <h5 className="text-white text-sm mb-3">Follow Us</h5>
             <div className="flex gap-4">
-              <a href="#" target="_blank" className="text-slate-400 hover:text-white transition"><Instagram size={22} /></a>
-              <a href="#" target="_blank" className="text-slate-400 hover:text-white transition"><Facebook size={22} /></a>
-              <a href="#" target="_blank" className="text-slate-400 hover:text-white transition"><Linkedin size={22} /></a>
-              <a href="#" target="_blank" className="text-slate-400 hover:text-white transition"><Youtube size={22} /></a>
+              <a href="#" target="_blank" className="text-slate-400 hover:text-white transition"><Instagram size={24} /></a>
+              <a href="#" target="_blank" className="text-slate-400 hover:text-white transition"><Facebook size={24} /></a>
+              <a href="#" target="_blank" className="text-slate-400 hover:text-white transition"><Linkedin size={24} /></a>
+              <a href="#" target="_blank" className="text-slate-400 hover:text-white transition"><Youtube size={24} /></a>
               <a href={whatsappUrl} target="_blank" className="text-emerald-400 hover:text-emerald-500 transition">
-                <MessageCircle size={22} />
+                <MessageCircle size={24} />
               </a>
             </div>
           </div>

@@ -1478,7 +1478,6 @@
 //     </div>
 //   );
 // }
-
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import {
@@ -1517,11 +1516,11 @@ const faqs = [
 ];
 
 const testimonials = [
-  { name: 'Rahul Sharma', role: 'Government Employee, Nashik', text: 'Gayatri ji explained everything in very simple language. My SIPs and mutual funds are now properly planned. Feeling much more confident.' },
-  { name: 'Priya Patel', role: 'Teacher, Nashik', text: 'She helped us with life insurance and child education planning. Very patient and honest guidance. Highly recommended.' },
-  { name: 'Sanjay Verma', role: 'Business Owner, Pune', text: 'We cleared our debts and restructured our investments. The plan is practical and easy to follow.' },
-  { name: 'Neha Gupta', role: 'IT Professional, Mumbai', text: 'Got clear guidance on health insurance and retirement planning. Gayatri ji is very knowledgeable.' },
-  { name: 'Amit Singh', role: 'Shop Owner, Nashik', text: 'She reviewed all our policies and investments. Saved us money and gave peace of mind.' },
+  { name: 'Rahul Sharma', role: 'Government Employee, Nashik', text: 'Apanafinancialbuddy helped me plan my SIPs and mutual funds properly. Feeling much more confident about my future.' },
+  { name: 'Priya Patel', role: 'Teacher, Nashik', text: 'Apanafinancialbuddy guided us with life insurance and child education planning. Very patient and honest guidance.' },
+  { name: 'Sanjay Verma', role: 'Business Owner, Pune', text: 'Apanafinancialbuddy helped us clear our debts and restructure investments. The plan is practical and easy to follow.' },
+  { name: 'Neha Gupta', role: 'IT Professional, Mumbai', text: 'Apanafinancialbuddy gave clear guidance on health insurance and retirement planning. Highly knowledgeable.' },
+  { name: 'Amit Singh', role: 'Shop Owner, Nashik', text: 'Apanafinancialbuddy reviewed all our policies and investments. Saved us money and gave peace of mind.' },
 ];
 
 const realityCards = [
@@ -1675,7 +1674,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
 
       <main className="pt-16">
         {/* HERO SECTION */}
-        <section id="home" className="relative bg-gradient-to-br from-slate-50 via-white to-emerald-50 min-h-[90vh] flex items-center overflow-hidden pt-4">
+        <section id="home" className="relative bg-gradient-to-br from-slate-50 via-white to-emerald-50 min-h-[90vh] flex items-center overflow-hidden pt-6">
           <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow text-sm font-medium">
@@ -1692,7 +1691,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
             </motion.div>
 
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex justify-center">
-              <div className="relative w-full max-w-[82%] mb-5">
+              <div className="relative w-full max-w-[82%]">
                 <motion.div animate={{ y: [0, -18, 0] }} transition={{ duration: 4.8, repeat: Infinity }} className="rounded-3xl bg-white shadow-2xl overflow-hidden border border-slate-100">
                   <img src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Gayatri Rajput" className="w-full h-[340px] object-cover" />
                 </motion.div>
@@ -1704,7 +1703,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
                   </div>
                 </motion.div>
 
-                <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 4.5, repeat: Infinity }} className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 w-44 border border-slate-100 z-10 md:w-44 mb-5">
+                <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 4.5, repeat: Infinity }} className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 w-44 border border-slate-100 z-10 md:w-44">
                   <p className="text-xs text-slate-500 mb-2">Portfolio Growth</p>
                   <div className="h-16 bg-emerald-50 rounded-xl flex items-end justify-around p-2">
                     {[45, 68, 52, 88, 95].map((h, i) => (
@@ -1717,15 +1716,19 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
           </div>
         </section>
 
-        {/* ABOUT ME SECTION */}
+        {/* ABOUT US SECTION - New */}
         <section id="about" className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
-                <h2 className="text-4xl font-bold">About Gayatri Rajput</h2>
+                <h2 className="text-4xl font-bold">About Apanafinancialbuddy</h2>
                 <p className="mt-6 text-lg text-slate-600">
-                  NISM Certified SEBI Financial Mutual Fund Distributor and IRDAI POSP Insurance Agent with over 12 years of experience helping families achieve financial stability.
+                  Apanafinancialbuddy is a family-run financial advisory firm founded by Gayatri Rajput. With over 12 years of experience, we provide honest, transparent, and personalized financial guidance to families in Nashik and across Maharashtra.
                 </p>
+                <div className="mt-8">
+                  <p className="font-semibold text-emerald-700">Gayatri Rajput</p>
+                  <p className="text-slate-600">Founder &amp; Certified Financial Advisor</p>
+                </div>
                 <div className="mt-10 grid grid-cols-2 gap-6">
                   <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100">
                     <Trophy className="w-8 h-8 text-emerald-600 mb-3" />
@@ -1741,7 +1744,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
                 {globalSectionCtas}
               </div>
               <div className="flex justify-center">
-                <motion.div whileHover={{ scale: 1.02 }} className="relative max-w-[80%] md:max-w-[60%]">
+                <motion.div whileHover={{ scale: 1.02 }} className="relative max-w-[80%] md:max-w-[65%]">
                   <img src="https://images.pexels.com/photos/7681091/pexels-photo-7681091.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gayatri Rajput" className="rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]" />
                 </motion.div>
               </div>
@@ -1749,8 +1752,9 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
           </div>
         </section>
 
+
         {/* SERVICES SECTION */}
-        <section id="services" className="py-20 bg-slate-50">
+        <section id="services" className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center max-w-2xl mx-auto">
               <h2 className="text-4xl font-bold">Clarity, Protection & Growth for Your Money</h2>
@@ -1772,7 +1776,7 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
         </section>
 
         {/* FINANCIAL REALITY CHECK SECTION */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-slate-50">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <h2 className="text-4xl font-bold">What Happens If Life Doesn't Go As Planned?</h2>
@@ -1833,6 +1837,21 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
           </div>
         </section>
 
+      {/* CERTIFICATES SECTION - New */}
+        <section className="py-20 bg-green-50">
+          <div className="max-w-7xl mx-auto px-6 text-center">
+            <h2 className="text-4xl font-bold mb-2">Our Certifications</h2>
+            <p className="text-slate-600 mb-8">Certified &amp; Regulated for your trust and safety</p>
+            <div className="flex justify-center">
+              <motion.img 
+                src="https://raw.githubusercontent.com/uday-kiran-palepu/Website-Images/refs/heads/main/life-insurence/WhatsApp%20Image%202026-07-03%20at%2016.14.23.jpeg" 
+                alt="Certification" 
+                className="rounded-2xl shadow-xl max-w-full md:max-w-[20%] border border-slate-200" 
+              />
+            </div>
+          </div>
+        </section>
+
         {/* TESTIMONIALS */}
         <section className="py-20 bg-slate-50">
           <div className="max-w-7xl mx-auto px-6">
@@ -1873,8 +1892,6 @@ export default function HomePage({ onNavigate }: { onNavigate: (page: string) =>
           </div>
         </section>
       </main>
-
-      <Footer onNavigate={onNavigate} />
 
       {/* Floating Story Cards */}
       <AnimatePresence>

@@ -152,8 +152,11 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
     <header className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-lg shadow-lg border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => handleClick('home')}>
-          <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
-            <Leaf className="w-5 h-5 text-white" />
+          {/* <div className="h-9 w-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center"> */}
+            {/* <Leaf className="w-5 h-5 text-white" /> */}
+          <div className="h-9 w-9 rounded-2xl from-emerald-500 to-teal-600 flex items-center justify-center">
+
+            <img src="https://raw.githubusercontent.com/uday-kiran-palepu/Website-Images/refs/heads/main/ChatGPT%20Image%20Jul%205%2C%202026%2C%2009_05_11%20PM.png" alt="Logo" className="h-18 w-15" />
           </div>
           <div>
             <span className="font-bold text-xl tracking-tight">Apanafinancialbuddy</span>
